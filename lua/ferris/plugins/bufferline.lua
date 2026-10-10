@@ -2,7 +2,7 @@ return {
 	"akinsho/bufferline.nvim",
 	version = "*",
 	dependencies = "nvim-tree/nvim-web-devicons",
-	event = { "BufAdd", "BufReadPre" },
+	lazy = false,
 
 	config = function()
 		local bufferline = require("bufferline")
@@ -20,15 +20,15 @@ return {
 				close_icon = "",
 				left_trunc_marker = "",
 				right_trunc_marker = "",
-				max_name_length = 18,
-				max_prefix_length = 15,
-				tab_size = 18,
+				max_name_length = 14,
+				max_prefix_length = 8,
+				tab_size = 14,
 				diagnostics = "nvim_lsp",
 				diagnostics_update_in_insert = false,
 				separator_style = "thick",
 				always_show_bufferline = false, -- Hides bufferline if only 1 buffer
 				offsets = {
-					{ filetype = "NvimTree", text = "EXPLORER", text_align = "left", separator = true },
+					{ filetype = "neo-tree", text = "EXPLORER", text_align = "left", separator = true },
 				},
 			},
 			highlights = {

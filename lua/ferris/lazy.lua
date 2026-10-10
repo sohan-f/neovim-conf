@@ -25,7 +25,9 @@ require("lazy").setup({
 	},
 
 	checker = {
-		enabled = true,
+		-- No background git polling over metered phone/SSH links;
+		-- update manually with :Lazy update.
+		enabled = vim.env.SSH_CONNECTION == nil,
 		notify = false,
 	},
 

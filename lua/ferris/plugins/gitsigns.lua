@@ -29,6 +29,18 @@ return {
 
 				map("n", "gs", gitsigns.toggle_signs, "Toggle git signs")
 				map("n", "gp", gitsigns.preview_hunk, "Preview hunk")
+				map("n", "<leader>hs", gitsigns.stage_hunk, "Stage hunk")
+				map("n", "<leader>hr", gitsigns.reset_hunk, "Reset hunk")
+				map("v", "<leader>hs", function()
+					gitsigns.stage_hunk({ vim.fn.line("."), vim.fn.line("v") })
+				end, "Stage selection")
+				map("v", "<leader>hr", function()
+					gitsigns.reset_hunk({ vim.fn.line("."), vim.fn.line("v") })
+				end, "Reset selection")
+				map("n", "<leader>hb", function()
+					gitsigns.blame_line({ full = true })
+				end, "Blame line")
+				map("n", "<leader>hd", gitsigns.diffthis, "Diff hunk")
 				map("n", "]h", gitsigns.next_hunk, "Next hunk")
 				map("n", "[h", gitsigns.prev_hunk, "Prev hunk")
 			end,

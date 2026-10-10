@@ -16,8 +16,16 @@ opt.termguicolors = true
 opt.background = "dark"
 opt.signcolumn = "yes"
 opt.fillchars = { eob = " " }
+-- Touch/SSH: tap-to-position needs mouse enabled (mousefocus alone is inert).
+opt.mouse = "a"
 opt.mousefocus = true
 opt.winborder = "rounded"
+
+-- Mapped-sequence wait must exceed which-key delay (800), otherwise
+-- the popup never gets a chance to appear on hesitation.
+opt.timeoutlen = 1000
+-- CursorHold powers the diagnostic float; default 4000 feels dead on touch.
+opt.updatetime = 1000
 
 -- Dynamic scrolloff
 local function update_scrolloff()
@@ -71,7 +79,9 @@ set_hl()
 
 -- Diagnostics
 vim.diagnostic.config({
-	virtual_text = true,
+	-- Phone/80-col: full inline text wraps badly; show it only on the
+	-- current line, keep signs for the rest. Float on <leader>dg / CursorHold.
+	virtual_text = { current_line = true, prefix = "●" },
 	underline = true,
 	update_in_insert = false,
 	severity_sort = true,
@@ -92,9 +102,10 @@ vim.diagnostic.config({
 })
 
 vim.api.nvim_create_autocmd("CursorHold", {
+	group = vim.api.nvim_create_augroup("DiagnosticFloat", { clear = true }),
 	callback = function()
-		if vim.fn.mode() == "n" then
-			vim.diagnostic.open_float(nil, { focusable = false })
+		if vim.fn.mode() == "n" and #vim.diagnostic.get(0) > 0 then
+			vim.diagnostic.open_float({ focusable = false, scope = "line" })
 		end
 	end,
 })

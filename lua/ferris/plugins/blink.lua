@@ -40,6 +40,8 @@ return {
 		signature = {
 			enabled = true,
 			window = { border = "rounded" },
+			-- Low churn on laggy SSH: don't pop signature on every trigger
+			-- char, show on demand (<C-k> with enter preset).
 			trigger = { show_on_insert_on_trigger_character = false },
 		},
 

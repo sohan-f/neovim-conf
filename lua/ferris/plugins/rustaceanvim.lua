@@ -38,8 +38,19 @@ return {
 
 			vim.g.rustaceanvim = {
 				server = {
+					capabilities = (function()
+						local caps = vim.lsp.protocol.make_client_capabilities()
+						local ok, blink = pcall(require, "blink.cmp")
+						if ok and blink.get_lsp_capabilities then
+							return blink.get_lsp_capabilities(caps)
+						end
+						return caps
+					end)(),
 					settings = {
 						["rust-analyzer"] = {
+							-- clippy on check: best single source of lint on
+							-- low-power/SSH machines (running both check+clippy
+							-- doubles CPU). Trigger manually with <leader>rf.
 							check = {
 								command = "clippy",
 							},
@@ -61,9 +72,20 @@ return {
 					},
 				},
 
-				dap = {
-					adapter = require("rustaceanvim.config").get_codelldb_adapter(codelldb_cmd, liblldb_path),
-				},
+				dap = (function()
+					-- codelldb is often missing on phones/minimal installs.
+					-- Return no adapter so RustLsp debuggables fails with a
+					-- clear message instead of a cryptic spawn error.
+					if codelldb_path == "" and vim.fn.executable("codelldb") == 0 then
+						return nil
+					end
+					return {
+						adapter = require("rustaceanvim.config").get_codelldb_adapter(
+							codelldb_cmd,
+							liblldb_path
+						),
+					}
+				end)(),
 			}
 		end,
 	},

@@ -14,17 +14,20 @@ map("n", "<leader>uw", function()
 	vim.opt.linebreak = vim.opt.wrap:get()
 end, { desc = "Toggle Word Wrap" })
 
-vim.g.clipboard = {
-	name = "termux-clipboard",
-	copy = {
-		["+"] = "termux-clipboard-set",
-		["*"] = "termux-clipboard-set",
-	},
-	paste = {
-		["+"] = "termux-clipboard-get",
-		["*"] = "termux-clipboard-get",
-	},
-}
+-- Termux clipboard only when binaries exist (don't break desktop Linux).
+if vim.fn.executable("termux-clipboard-set") == 1 and vim.fn.executable("termux-clipboard-get") == 1 then
+	vim.g.clipboard = {
+		name = "termux-clipboard",
+		copy = {
+			["+"] = "termux-clipboard-set",
+			["*"] = "termux-clipboard-set",
+		},
+		paste = {
+			["+"] = "termux-clipboard-get",
+			["*"] = "termux-clipboard-get",
+		},
+	}
+end
 
 vim.opt.clipboard = ""
 
@@ -66,6 +69,9 @@ map("n", "<leader>dg", vim.diagnostic.open_float, { desc = "Line diagnostics" })
 map("n", "<leader>ut", function()
 	u.run("", "interactive")
 end, { desc = "Interactive terminal" })
+map("n", "<leader>tk", function()
+	u.kill_all()
+end, { desc = "Kill runner terminals" })
 
 -- CLI nav
 local wildmenu_keys = {

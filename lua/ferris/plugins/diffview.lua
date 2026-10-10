@@ -35,15 +35,6 @@ return {
 					width = 35,
 				},
 			},
-			hooks = {
-				view_opened = function()
-					-- Disable diagnostics in diff buffers
-					vim.diagnostic.enable(false)
-				end,
-				view_closed = function()
-					vim.diagnostic.enable(true)
-				end,
-			},
 		},
 	},
 }

@@ -20,8 +20,13 @@ return {
 	opts = {
 		defaults = {
 			sorting_strategy = "ascending",
+			-- 80x24 phone screens: horizontal preview is unreadable,
+			-- stack results over preview instead.
+			layout_strategy = "vertical",
 			layout_config = {
-				horizontal = { prompt_position = "top" },
+				vertical = { prompt_position = "top", mirror = false },
+				width = 0.95,
+				height = 0.9,
 			},
 		},
 		extensions = {

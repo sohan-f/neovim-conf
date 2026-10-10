@@ -51,7 +51,8 @@ u.map("n", "<leader>rD", function()
 end, vim.tbl_extend("force", b, { desc = "Debuggables" }))
 
 u.map("n", "<leader>cr", function()
-	u.run("cargo run", "cargo_run")
+	-- RUST_BACKTRACE=1 compensates for no DAP/codelldb on phones.
+	u.run("RUST_BACKTRACE=1 cargo run", "cargo_run")
 end, vim.tbl_extend("force", b, { desc = "Cargo run" }))
 u.map("n", "<leader>cb", function()
 	u.run("cargo build", "cargo_build")

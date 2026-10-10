@@ -1,14 +1,12 @@
 return {
 	"folke/todo-comments.nvim",
 	dependencies = { "nvim-lua/plenary.nvim" },
-	cmd = { "TodoTrouble", "TodoQuickFix" },
+	cmd = { "TodoQuickFix", "TodoLocList", "TodoTelescope" },
 	event = { "BufReadPost", "BufNewFile" },
 	keys = {
 		{
 			"<leader>td",
-			function()
-				Snacks.picker.todo_comments()
-			end,
+			"<cmd>TodoTelescope<cr>",
 			desc = "Todo",
 		},
 	},

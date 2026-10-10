@@ -17,7 +17,9 @@ return {
 			"diff",
 			colored = true,
 			symbols = { added = " ", modified = " ", removed = " " }, -- changes diff symbols
-			-- cond = hide_in_width,
+			cond = function()
+				return vim.o.columns > 85
+			end,
 		}
 
 		local filename = {
@@ -26,7 +28,14 @@ return {
 			path = 0,
 		}
 
-		local branch = { "branch", icon = { "", color = { fg = "#A6D4DE" } }, "|" }
+		local branch = {
+			"branch",
+			icon = { "", color = { fg = "#A6D4DE" } },
+			"|",
+			cond = function()
+				return vim.o.columns > 85
+			end,
+		}
 
 		lualine.setup({
 			icons_enabled = true,
